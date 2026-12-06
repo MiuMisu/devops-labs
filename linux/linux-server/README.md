@@ -46,18 +46,22 @@ The following diagram illustrates the laboratory network topology and the commun
 ```mermaid
 flowchart TB
 	W["Windows PC<br/>Client"]
-	W["Linux Host<br/>Jump Host"]
-	W["Ubuntu VM<br/>Nginx Web Server"]
+	H["Linux Host<br/>Jump Host"]
+	V["Ubuntu VM<br/>Nginx Web Server"]
+	N["Nginx<br/>Virual Hosts"]
 	
-	W -->|"SSH ProxyJump"| H
-	H -->|"SSH connection<br/>Virtual Network"| V
+	S1["Website 1<br/>HTTP"]
+	S2["Website 2<br/>HTTP and HTTPS"]	
 	
-	W -.->|"SSH Local Port Forwarding<br/>HTTP: 8080 - 80<br/>HTTPS: 8443 - 443"|
+	W --> H|"SSH ProxyJump"| H
+	H --> V|"SSH connection<br/>Virtual Network"| V
+	
+	W -.-> H
 	H -.-> V
 	
-	V --> N["Nginx<br/>Virtual Hosts"]
-	N --> S1["Website 1<br/>HTTP"]
-	N --> S2["Website 2<br/>HTTP / HTTPS"]
+	V --> N
+	N --> S1
+	N --> S2
 ```	
 ## Linux Administration	
 
