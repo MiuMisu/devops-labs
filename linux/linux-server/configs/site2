@@ -1,0 +1,18 @@
+server {
+
+	listen 80;
+	listen [::]:80;
+	listen 443 ssl;
+
+	ssl_certificate	/etc/ssl/certs/site.test.crt;
+	ssl_certificate_key /etc/ssl/private/site.test.key;
+
+	root /var/www/site2;
+
+	server_name site.test;
+
+	location / {
+		try_files $uri $uri/ =404;
+	}
+
+}
