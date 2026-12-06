@@ -43,8 +43,8 @@ The Windows hosts file is used for local domain name resolution during website t
 
 The following diagram illustrates the laboratory network topology and the communication paths between the machines.
 
+```mermaid
 flowchart TB
-
 	W["Windows PC<br/>Client"]
 	W["Linux Host<br/>Jump Host"]
 	W["Ubuntu VM<br/>Nginx Web Server"]
@@ -58,7 +58,7 @@ flowchart TB
 	V --> N["Nginx<br/>Virtual Hosts"]
 	N --> S1["Website 1<br/>HTTP"]
 	N --> S2["Website 2<br/>HTTP / HTTPS"]
-	
+```	
 ## Linux Administration	
 
 ### User management
