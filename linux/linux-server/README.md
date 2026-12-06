@@ -53,11 +53,11 @@ flowchart TB
 	S1["Website 1<br/>HTTP"]
 	S2["Website 2<br/>HTTP and HTTPS"]	
 	
-	W --> H|"SSH ProxyJump"| H
-	H --> V|"SSH connection<br/>Virtual Network"| V
-	
-	W -.-> H
-	H -.-> V
+	W --> |SSH ProxyJump| H
+	H --> |SSH connection| V
+
+	W -.-> |Local Port Forwarding| H
+	H -.-> |Forwarded traffic| V
 	
 	V --> N
 	N --> S1
